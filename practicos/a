@@ -1,0 +1,50 @@
+fun maratonear(p: Set of Pelicula) ret maraton: List of Pelicula
+	var peliculas_factibles: Set of Pelicula
+	var pelicula: Pelicula
+	
+	peliculas_factibles := copy_set(p)
+	hora := 0
+	
+	while not is_empty_set(peliculas_factibles) doo
+		pelicula := seleccionar_pelicula(peliculas_factibles)
+		addr(maraton, pelicula)
+		elim(maraton, pelicula)
+		hora := hora + pelicula.final
+		actualizar_peliculas(peliculas_factibles)
+	od
+	destroy_set(peliculas_factibles)
+end fun
+
+fun seleccionar_pelicula(p: Set of Pelicula) ret pelicula: Pelicula
+	var copy_p: Set of Pelicula
+	pelicula: Pelicula
+	mas_pronto_final: nat
+	pelicula_seleccionada: Pelicula
+
+	while not is_empty_set(copy_p) do
+		pelicula:= get_set(copy_p)
+		if pelicula.final < mas_pronto_final then
+				mas_pronto_final:= pelicula.final
+				pelicula_seleccionada:= pelicula
+		fi
+		elim(copy_p, pelicula)					
+	od
+	destroy_set(copy)
+end fun
+
+proc actualizar_peliculas(in/out p: Set of Pelicula, h: nat)
+	var copy_p : Set of Pelicula
+	pelicula: Pelicula
+	hora: nat
+	
+	copy_p:= copy_set(p)
+	hora:=h
+	while not is_empty_set(copy_p) do
+		pelicula:= get_set(copy_p)
+		if pelicula.comienzo < hora then
+			elim_set(p, pelicula)
+		fi
+		elim(copy_p, pelicula)
+	od
+	destroy_set(copy_o)
+end proc

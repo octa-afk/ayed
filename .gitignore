@@ -1,0 +1,9 @@
+# Repo git anidado (Resumen-ayed conserva su propia historia)
+Resumen-ayed/
+
+# Estado local de Obsidian
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Sistema
+.DS_Store
